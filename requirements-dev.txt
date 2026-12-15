@@ -1,7 +1,7 @@
 # Development / CI tooling on top of the runtime dependencies.
 # Install with:  pip install -r requirements-dev.txt
 -r requirements.txt
-ruff==0.17.5
+ruff==0.17.7
 bandit==1.9.4
 pip-audit==2.10.1
 # Runs the suite across the cores (`pytest -n auto`). Deliberately not in
@@ -10,4 +10,4 @@ pip-audit==2.10.1
 # into other interpreters, and an offline desktop app holding members'
 # personal data has no reason to carry that. CI's test job installs this
 # file for the same reason it installs ruff -- it is tooling, not runtime.
-pytest-xdist==3.8.0
+pytest-xdist==3.9.0
