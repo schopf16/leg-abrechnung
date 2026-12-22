@@ -2,7 +2,7 @@ nicegui==4.0.0
 wsproto==1.3.2
 qrbill==1.2.0
 reportlab==5.1.0
-svglib==2.4.0
+svglib==2.5.0
 # Only to append the Gesellschaftsvertrag's unchanged pages behind the page
 # this app draws itself (app/pdf/membership_contract.py). reportlab can
 # create a PDF but not read one. BSD-3-Clause, pure Python and -- on 3.11
