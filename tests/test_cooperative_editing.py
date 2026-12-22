@@ -372,8 +372,6 @@ def _members_on_the_list(probe: str) -> list[str]:
             and element._props.get("label") == "Nur Genossenschafter"
         )
         switch.value = True
-        for handler in switch._change_handlers:
-            handler(None)
 
     table = next(element for element in client.elements.values() if element.__class__.__name__ == "Table")
     return [row["name"] for row in table.rows]
