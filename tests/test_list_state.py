@@ -73,12 +73,6 @@ def _table(client: Client):
     return next(element for element in client.elements.values() if element.__class__.__name__ == "Table")
 
 
-def _change(element) -> None:
-    """Fire an element's change handlers, as a click or a keystroke would."""
-    for handler in element._change_handlers:
-        handler(None)
-
-
 def test_the_search_text_comes_back():
     """The administrator left to fix something, not to start over."""
     _person("Gesucht")
@@ -87,7 +81,6 @@ def test_the_search_text_comes_back():
     first = _persons_page("/probe-state-search-1")
     search = _search(first)
     search.value = "Gesucht"
-    _change(search)
 
     second = _persons_page("/probe-state-search-2")
 
@@ -102,7 +95,6 @@ def test_a_filter_comes_back_switched_on():
     first = _persons_page("/probe-state-filter-1")
     switch = _element(first, "Switch", label="Deaktivierte Personen anzeigen")
     switch.value = True
-    _change(switch)
 
     second = _persons_page("/probe-state-filter-2")
 
@@ -151,7 +143,6 @@ def test_a_bar_without_a_route_remembers_nothing():
         bar = FilterBar()
         field = bar.search("Name")
         field.value = "egal"
-        _change(field)
 
     assert recall("", "search") is None
 

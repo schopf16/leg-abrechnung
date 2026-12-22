@@ -108,8 +108,6 @@ def test_the_search_runs_over_everything_and_not_over_the_page():
 
     search = _search(client)
     search.value = "Zyz"
-    for handler in search._change_handlers:
-        handler(None)
 
     assert [row["name"] for row in table.rows] == ["Anna Zyz"]
 
@@ -144,8 +142,6 @@ def test_a_deactivated_person_says_so_in_the_name_column():
         and element._props.get("label") == "Deaktivierte Personen anzeigen"
     )
     switch.value = True
-    for handler in switch._change_handlers:
-        handler(None)
 
     names = [row["name"] for row in _table(client).rows]
     assert any("Weggezogen" in name and "·" in name for name in names), names

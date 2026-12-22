@@ -61,11 +61,8 @@ jobs:
       # a customer number, a subprocess call to git for the version string)
       # are reviewed and accepted.
       - run: bandit -q -r app -ll
-      # No fixed release yet (2026-12-22); remove each ignore once one exists.
-      # orjson: only NiceGUI's local window<->server JSON, offline app.
+      # No fixed release yet (2026-12-22); remove the ignore once one exists.
       # pillow: ImageMath, used neither by the app nor reportlab/svglib.
       - run: >-
           pip-audit -r requirements.txt --progress-spinner off
-          --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4404
-          --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406
           --ignore-vuln CVE-2026-137940
