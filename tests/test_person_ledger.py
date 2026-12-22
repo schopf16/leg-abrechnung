@@ -180,7 +180,7 @@ def test_entries_are_sorted_chronologically_across_all_sources(db):
         person_id=person_id,
         kind="payment_received",
         amount_rappen=-10_000,
-        booked_at="2026-12-01",
+        booked_at="2099-12-01",  # after any real-time dunning stamp
     )
 
     entries = person_ledger.list_ledger_entries(db, person_id)
